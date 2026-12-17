@@ -1,0 +1,10 @@
+{"items": [
+ {"name": "edge-gateway-1", "type": "endpoint", "kex_groups": ["x25519"], "cert_sig_alg": "ECDSA P-256", "cert_key_type": "EC P-256"},
+ {"name": "api-2", "type": "endpoint", "kex_groups": ["X25519MLKEM768"], "cert_sig_alg": "RSA 3072", "cert_key_type": "RSA 3072"},
+ {"name": "internal-wiki", "type": "endpoint", "kex_groups": [], "cert_sig_alg": "", "cert_key_type": ""},
+ {"name": "issuing-ca-1", "type": "certificate", "sig_alg": "ECDSA secp256r1", "key_type": "EC P-256"},
+ {"name": "root-ca-1", "type": "certificate", "sig_alg": "ML-DSA-65", "key_type": "ML-DSA-65"},
+ {"name": "bastion-1", "type": "ssh-host", "key_type": "ecdsa-sha2-nistp256"},
+ {"name": "bastion-2", "type": "ssh-host", "key_type": "ssh-ed25519"},
+ {"name": "signing-key-1", "type": "key", "sig_alg": "RSA 4096", "key_type": "RSA 4096"}
+]}

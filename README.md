@@ -1,1 +1,50 @@
-# pqc-inventory-check-ovia-inc
+# Post-Quantum Inventory Check, an OVIA original
+
+## OVIA Inc Studio Lab
+
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end.
+
+This repository carries the post-quantum inventory checker, built by OVIA from the CVE watch and the December 2026 deadline record: given an operator-supplied inventory of TLS endpoints, certificates, SSH host keys and signing keys, it builds the post-quantum exposure register an estate migrates against. The checker never connects to an endpoint and never reads raw key material; findings are counts, categories and a register, built from algorithm names only.
+
+This checker is the free front door. Licensed estate coverage, with updated builds and triage across a full estate, is the paid layer behind it.
+
+## Story
+
+December 2026 turned post-quantum migration from a roadmap item into a dated register: the NSA transition release of December 2, 2026 put 256-bit curves outside the CNSA 2.0 approved path, Cloudflare pulled full post-quantum completion forward to 2027, and Google set March 15, 2027 as the end of acceptance for ECDSA P-256 CA keys. The checker was built in December 2026 so an estate can answer, from its own inventory, which endpoints, certificates and keys carry harvest-now-decrypt-later exposure, which sit on a 256-bit curve, and which fields the inventory never recorded. UNKNOWN never counts as a pass.
+
+# Post-Quantum Inventory Check
+
+Copyright (c) 2026 OVIA. All rights reserved.
+Developed and owned by OVIA. OVIA retains all licensing rights.
+
+An inventory-side checker: given an operator-supplied inventory of TLS endpoints, certificates, SSH host keys and signing keys, the tool builds the post-quantum exposure register an estate migrates against — key-exchange state per endpoint, signature state per certificate and key, 256-bit curve exposure counted separately, and ML-KEM / ML-DSA readiness flagged where the inventory states it. The tool never connects to an endpoint and never reads raw key material: findings are counts, categories and a register, built from algorithm names only.
+
+## Run
+
+```
+python3 pqc_inventory_check.py --inventory estate.json
+python3 pqc_inventory_check.py --inventory estate.csv --json
+```
+
+Exit codes: 1 when the worst verdict is HNDL-EXPOSED or CURVE-256, 0 otherwise, 2 on usage or read errors.
+
+## Verdicts
+
+- **HNDL-EXPOSED** — classical key exchange only: traffic can be harvested now and decrypted later.
+- **CURVE-256** — a 256-bit curve (P-256, Brainpool P256r1) on a certificate, key or SSH host key: outside the CNSA 2.0 approved path, and CA keys on P-256 hit the Google/Chrome deadline of Mar 15, 2027.
+- **CLASSICAL-SIG** — RSA, ECDSA P-384/P-521 or EdDSA signatures: sound today, migration-deadline driven.
+- **MIGRATING** — hybrid or mixed key exchange including ML-KEM.
+- **PQ-READY** — the inventory states post-quantum algorithms.
+- **UNKNOWN** — the inventory does not record the field. UNKNOWN never counts as a pass.
+
+## Deadline evidence
+
+NSA post-quantum transition release (Dec 2, 2026): the release names no vulnerable algorithm; 256-bit curves sit outside the CNSA 2.0 approved path while P-384 and P-521 survive as classical stopgaps. Cloudflare pulled full post-quantum completion forward to 2027. Anthropic and OpenAI's joint cryptography statement puts migration in H1 2027. Google ends acceptance of ECDSA P-256 CA keys on Mar 15, 2027 (Google's own Dec 3, 2026 post; a secondary guide printed Mar 17 and the date is corrected here at source). The passport register (unmitigatedrisk.com) counts 942 certificates across the ICAO master lists and Germany's Dec 3 list, with 14 issuer codes holding only a 256-bit root — a passport issued in 2026 must still verify in 2036.
+
+## Limits
+
+Readiness is judged only from what the inventory states; the checker cannot observe a live negotiation. An estate inventory built from guesses produces a register of guesses, and the UNKNOWN verdict exists to keep unrecorded fields visible instead of silent.
+
+## Licensing
+
+Licensing: developed by OVIA; OVIA retains all licensing rights. Commercial coverage is licensed directly by OVIA on licence-fee or monthly terms. The tool itself is not sold.

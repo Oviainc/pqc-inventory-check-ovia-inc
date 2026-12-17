@@ -1,0 +1,4 @@
+{"items": [
+ {"name": "edge-1", "type": "endpoint", "kex_groups": ["mlkem768"], "cert_sig_alg": "ML-DSA-65", "cert_key_type": "ML-DSA-65"},
+ {"name": "ca-1", "type": "certificate", "sig_alg": "ML-DSA-87", "key_type": "ML-DSA-87"}
+]}

@@ -1,5 +1,20 @@
 # Post-Quantum Inventory Check, an OVIA original
 
+Build the post-quantum migration register from an inventory of TLS endpoints, certificates and keys, with harvest-now-decrypt-later exposure counted separately.
+
+Sample output, on the bundled mixed estate sample (trimmed):
+
+```text
+edge-gateway-1 [endpoint] -> HNDL-EXPOSED
+   - key exchange: HNDL-EXPOSED -- classical key exchange only: traffic is harvest-now-decrypt-later exposed
+   - certificate signature: CURVE-256 -- 256-bit curve signature: outside the CNSA 2.0 path; CA keys hit the Mar 15, 2027 Google deadline
+api-2 [endpoint] -> CLASSICAL-SIG
+   - key exchange: MIGRATING -- hybrid or mixed groups incl. ML-KEM
+   - certificate signature: CLASSICAL-SIG -- RSA signature (3072): classical, migration-deadline driven
+```
+
+Run it: `python3 pqc_inventory_check.py --inventory samples/mixed-estate.json`
+
 ## OVIA Inc Studio Lab
 
 OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end.
